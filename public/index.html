@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>GRIMTAG</title>
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="menu" class="overlay">
+    <div class="panel">
+      <div class="eyebrow">MULTIPLAYER VR SURVIVAL HORROR</div>
+      <h1>GRIM<span>TAG</span></h1>
+      <p class="sub">THE WORLD DOES NOT STAY WHERE YOU LEFT IT</p>
+      <input id="playerName" maxlength="18" placeholder="PLAYER NAME" value="Wanderer">
+      <div class="actions">
+        <button id="quickJoin" class="primary">FIND A MATCH</button>
+        <button id="createPrivate">CREATE PRIVATE</button>
+      </div>
+      <div class="joinrow">
+        <input id="roomCode" maxlength="6" placeholder="LOBBY CODE">
+        <button id="joinPrivate">JOIN</button>
+      </div>
+      <p id="menuStatus">Public survival • up to 6 players</p>
+      <div class="controls">DESKTOP: WASD + MOUSE · SPACE JUMP · E FLASHLIGHT<br>VR: ENTER VR · PUSH YOUR HANDS AGAINST SURFACES</div>
+    </div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div class="topline"><span id="roomLabel">ROOM ---</span><span id="playerCount">1 SURVIVOR</span><span id="phase">SURVIVE</span></div>
+    <div id="crosshair">+</div>
+    <div id="whisper"></div>
+    <div id="chatLog"></div>
+    <form id="chatForm"><input id="chatInput" maxlength="160" placeholder="Message your group..."><button>SEND</button></form>
+    <button id="leave">LEAVE</button>
+    <div id="hint">Find the signal. Don't follow the footsteps.</div>
+  </div>
+
+  <a-scene
+    renderer="colorManagement: true; physicallyCorrectLights: true; antialias: true; foveationLevel: 2"
+    vr-mode-ui="enabled: true"
+    background="color: #080d0e"
+    shadow="type: pcfsoft"
+    fog="type: exponential; color: #172322; density: 0.045"
+    grim-world>
+    <a-assets>
+      <a-mixin id="trunk" geometry="primitive: cylinder; radius: 0.32; height: 5" material="color: #171d19; roughness: 1"></a-mixin>
+      <a-mixin id="leaf" material="color: #15241d; roughness: 1"></a-mixin>
+    </a-assets>
+    <a-entity id="world"></a-entity>
+    <a-entity id="playerRig" position="0 0 0">
+      <a-entity id="camera" camera look-controls wasd-controls="enabled: false" position="0 1.55 0">
+        <a-entity light="type: spot; color: #d9e7dc; intensity: 1.8; angle: 34; penumbra: 0.45; distance: 18" position="0 0 0" rotation="0 0 0"></a-entity>
+      </a-entity>
+      <a-entity id="leftHand" hand-controls="hand: left" sphere-collider="objects: .solid" radius="0.11"></a-entity>
+      <a-entity id="rightHand" hand-controls="hand: right" sphere-collider="objects: .solid" radius="0.11"></a-entity>
+      <a-entity id="leftController" laser-controls="hand: left" raycaster="objects: .interactable; far: 3"></a-entity>
+      <a-entity id="rightController" laser-controls="hand: right" raycaster="objects: .interactable; far: 3"></a-entity>
+    </a-entity>
+    <a-entity light="type: ambient; color: #9eb7ad; intensity: 0.28"></a-entity>
+    <a-entity light="type: directional; color: #91a99d; intensity: 0.42" position="-4 8 2"></a-entity>
+    <a-plane rotation="-90 0 0" width="180" height="180" position="0 -0.08 0" material="color: #111916; roughness: 1" class="solid"></a-plane>
+    <a-sky color="#101a1b"></a-sky>
+  </a-scene>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

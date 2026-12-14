@@ -1,0 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap');
+*{box-sizing:border-box}body{margin:0;background:#080d0e;color:#e5eee8;font-family:'DM Mono',monospace;overflow:hidden}
+.overlay{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#1d302d99,#050909f2 70%)}
+.panel{width:min(92vw,510px);padding:38px;border:1px solid #53645b66;background:#0a1110eF;box-shadow:0 20px 90px #000b}
+.eyebrow{font-size:10px;letter-spacing:3px;color:#9aa99f}
+h1{font:900 clamp(58px,13vw,96px)/.85 'Barlow Condensed',sans-serif;letter-spacing:2px;margin:17px 0 10px;color:#e8eee8}
+h1 span{color:#b6c8b7}.sub{font-size:10px;letter-spacing:1.6px;color:#9eaaa2;margin:18px 0 30px}
+input{background:#101a17;border:1px solid #35443b;color:#edf4ee;padding:14px;font:12px 'DM Mono',monospace;outline:none;min-width:0}
+input:focus{border-color:#a7c2a9}#playerName{width:100%;margin-bottom:10px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}button{border:1px solid #607268;background:#18231e;color:#e8eee8;padding:14px 12px;font:700 11px 'DM Mono',monospace;letter-spacing:1px;cursor:pointer}
+button:hover{background:#2b3c32}.primary{background:#d0dfcf;color:#0b120e;border-color:#d0dfcf}.primary:hover{background:#fff}
+.joinrow{display:flex;gap:9px;margin-top:9px}.joinrow input{flex:1;text-transform:uppercase}.joinrow button{width:90px}
+#menuStatus{font-size:10px;color:#9aa99f;margin:18px 0 25px}.controls{border-top:1px solid #344139;padding-top:16px;color:#77877c;font-size:9px;line-height:2;letter-spacing:.5px}
+.hidden{display:none!important}#hud{position:fixed;inset:0;z-index:5;pointer-events:none}.topline{display:flex;justify-content:space-between;padding:18px 22px;font-size:10px;letter-spacing:1px;text-shadow:0 2px 6px #000}
+#crosshair{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#c8d7c8;font-size:20px;opacity:.5}
+#hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:10px;color:#aab8ad;text-shadow:0 2px 6px #000;white-space:nowrap}
+#whisper{position:absolute;top:24%;width:100%;text-align:center;font:700 22px 'Barlow Condensed',sans-serif;letter-spacing:4px;color:#c5d0c3;text-shadow:0 0 18px #dce8d5;opacity:0;transition:opacity 1s}
+#chatLog{position:absolute;left:18px;bottom:65px;font-size:10px;line-height:1.7;text-shadow:0 2px 5px #000}
+#chatForm{position:absolute;left:18px;bottom:18px;display:flex;gap:5px;pointer-events:auto}#chatInput{width:210px;padding:9px;font-size:10px}#chatForm button{padding:9px;font-size:9px}
+#leave{position:absolute;right:18px;bottom:18px;pointer-events:auto;padding:10px}
+.a-enter-vr{bottom:18px!important;right:18px!important}
+@media(max-width:520px){.panel{padding:24px}.actions{grid-template-columns:1fr}.topline{font-size:8px;padding:12px}#chatInput{width:155px}}
